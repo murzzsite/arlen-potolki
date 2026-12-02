@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://murzzsite.github.io/arlen-potolki/sitemap.xml
+Sitemap: https://potolki-arlen.ru/sitemap.xml
