@@ -245,3 +245,15 @@ p { margin: 0; }
 @media (max-width: 380px) {
   .logo span { display: none; }
 }
+
+/* телефон в шапке виден и на телефоне (просьба клиента 03.12) */
+@media (max-width: 1100px) {
+  .header__phone { display: inline-flex; align-items: center; gap: 6px; }
+}
+@media (max-width: 560px) {
+  .header__actions { gap: 6px; }
+  .header__phone { font-size: 15px; padding: 10px 4px; }
+}
+@media (max-width: 380px) {
+  .header__phone { font-size: 14px; }
+}
