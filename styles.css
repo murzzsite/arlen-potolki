@@ -257,3 +257,16 @@ p { margin: 0; }
 @media (max-width: 380px) {
   .header__phone { font-size: 14px; }
 }
+
+/* пример сметы */
+.obj__lead{margin:12px 0 28px;color:var(--muted)}
+.obj{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px clamp(14px,3vw,28px) 24px}
+.obj__list{list-style:none;margin:0;padding:0}
+.obj__list li{display:grid;grid-template-columns:minmax(0,1fr) 80px 120px;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.obj__list i{font-style:normal;color:var(--muted);text-align:right;font-size:15px}
+.obj__list b{text-align:right;font-weight:600}
+.obj__more summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--light-deep)}
+.obj__total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-top:18px;padding:18px 20px;background:var(--light-soft);border-radius:var(--radius)}
+.obj__total strong{font:700 clamp(30px,5vw,44px)/1 var(--font-head)}
+.obj__note{margin-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:560px){.obj__list li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.obj__list span{grid-column:1/-1}.obj__list i{text-align:left}}
