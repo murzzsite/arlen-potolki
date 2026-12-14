@@ -1,0 +1,32 @@
+{
+  "site": "https://potolki-arlen.ru",
+  "updated": "2026-12-14",
+  "awaiting": [
+    {
+      "slug": "paryashchiy-potolok-s-podsvetkoy",
+      "path": "articles/paryashchiy-potolok-s-podsvetkoy.md",
+      "title": "Парящий потолок с подсветкой: как устроен и сколько стоит",
+      "description": "Что такое парящий натяжной потолок, чем он отличается от теневого и двухуровневого, сколько стоит профиль, лента и блок питания.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://potolki-arlen.ru/blog/preview/f66626ffcaa5/paryashchiy-potolok-s-podsvetkoy/"
+    },
+    {
+      "slug": "skolko-stoit-natyazhnoy-potolok",
+      "path": "articles/skolko-stoit-natyazhnoy-potolok.md",
+      "title": "Сколько стоит натяжной потолок и из чего складывается цена",
+      "description": "Из чего складывается цена натяжного потолка: полотно, свет, профиль и монтаж. Пример на 18 м², минимальный заказ и порядок замера.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://potolki-arlen.ru/blog/preview/83ef40fd5e8b/skolko-stoit-natyazhnoy-potolok/"
+    },
+    {
+      "slug": "tkanevyy-ili-pvh-potolok",
+      "path": "articles/tkanevyy-ili-pvh-potolok.md",
+      "title": "Тканевый или ПВХ натяжной потолок: как выбрать полотно",
+      "description": "Сравниваем тканевые и ПВХ натяжные потолки: швы, влага, холод, цена за метр и какое полотно подойдёт для кухни, спальни или дачи.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://potolki-arlen.ru/blog/preview/e23929e6541c/tkanevyy-ili-pvh-potolok/"
+    }
+  ],
+  "scheduled": [],
+  "published": []
+}

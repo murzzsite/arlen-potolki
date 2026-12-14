@@ -1,0 +1,39 @@
+{
+  "siteName": "ArLen",
+  "siteUrl": "https://potolki-arlen.ru",
+  "lang": "ru",
+  "repo": "murzzsite/arlen-potolki",
+  "ref": "XTDUDL53MV",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "О натяжных потолках в Москве: цены, полотна, свет и порядок работ.",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "ArLen",
+    "jobTitle": "",
+    "type": "Organization"
+  },
+  "ctaTitle": "Нужен расчёт потолка?",
+  "ctaText": "Оставьте номер, перезвоним и согласуем удобное время замера.",
+  "ctaButton": "Вызвать замерщика",
+  "ctaUrl": "/#contact",
+  "disclaimer": "",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/"
+  ],
+  "indexNowKey": "d47f41bb587b27e22c4dad578e6f35c9",
+  "previewSecret": "f0e1d5d70a533b26",
+  "theme": {
+    "accent": "#8a5a00",
+    "accent-soft": "var(--light-soft)",
+    "bg": "var(--bg)",
+    "surface": "var(--surface)",
+    "ink": "var(--ink)",
+    "text": "var(--ink)",
+    "soft": "var(--muted)",
+    "line": "var(--line)"
+  }
+}
