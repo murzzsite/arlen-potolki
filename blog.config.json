@@ -22,7 +22,8 @@
   "cadenceDays": 7,
   "homeLatest": 3,
   "staticPages": [
-    "/"
+    "/",
+    "/voprosy.html"
   ],
   "indexNowKey": "d47f41bb587b27e22c4dad578e6f35c9",
   "previewSecret": "f0e1d5d70a533b26",
