@@ -5,7 +5,7 @@ slug: chto-podgotovit-k-zameru-natyazhnogo-potolka
 h1: "Что подготовить к замеру натяжного потолка"
 category: "Замер"
 author: "ArLen"
-status: draft
+status: approved
 notified: true
 ---
 
