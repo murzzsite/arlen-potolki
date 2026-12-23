@@ -1,17 +1,13 @@
 {
   "site": "https://potolki-arlen.ru",
   "updated": "2026-12-23",
-  "awaiting": [
+  "awaiting": [],
+  "scheduled": [
     {
       "slug": "chto-podgotovit-k-zameru-natyazhnogo-potolka",
-      "path": "articles/chto-podgotovit-k-zameru-natyazhnogo-potolka.md",
       "title": "Что подготовить к замеру натяжного потолка",
-      "description": "Перед выездом мастера достаточно записать исходные данные о комнате и пожелания по свету. Они помогут обсудить детали и составить смету с понятными позициями.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://potolki-arlen.ru/blog/preview/83f7a94fb3ff/chto-podgotovit-k-zameru-natyazhnogo-potolka/"
-    }
-  ],
-  "scheduled": [
+      "date": "2027-01-07"
+    },
     {
       "slug": "skolko-stoit-natyazhnoy-potolok",
       "title": "Сколько стоит натяжной потолок и из чего складывается цена",
