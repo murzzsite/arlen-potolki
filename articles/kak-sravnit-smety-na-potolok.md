@@ -5,7 +5,7 @@ slug: "kak-sravnit-smety-na-potolok"
 h1: "Две сметы на натяжной потолок: что сравнивать по строкам"
 category: "Смета"
 author: "ArLen"
-status: draft
+status: approved
 notified: true
 ---
 
