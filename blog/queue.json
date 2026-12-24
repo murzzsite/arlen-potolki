@@ -1,7 +1,16 @@
 {
   "site": "https://potolki-arlen.ru",
   "updated": "2026-12-24",
-  "awaiting": [],
+  "awaiting": [
+    {
+      "slug": "kak-sravnit-smety-na-potolok",
+      "path": "articles/kak-sravnit-smety-na-potolok.md",
+      "title": "Две сметы на натяжной потолок: что сравнивать по строкам",
+      "description": "Как сопоставить сметы на потолок, если одна считает только полотно, а другая включает профиль, свет, ниши и монтаж.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://potolki-arlen.ru/blog/preview/924edd41f086/kak-sravnit-smety-na-potolok/"
+    }
+  ],
   "scheduled": [
     {
       "slug": "chto-podgotovit-k-zameru-natyazhnogo-potolka",
