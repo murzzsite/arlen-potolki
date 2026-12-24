@@ -1,6 +1,6 @@
 {
   "site": "https://potolki-arlen.ru",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "awaiting": [],
   "scheduled": [
     {
@@ -9,17 +9,18 @@
       "date": "2027-01-07"
     },
     {
-      "slug": "skolko-stoit-natyazhnoy-potolok",
-      "title": "Сколько стоит натяжной потолок и из чего складывается цена",
-      "date": "2026-12-24"
-    },
-    {
       "slug": "tkanevyy-ili-pvh-potolok",
       "title": "Тканевый или ПВХ натяжной потолок: как выбрать полотно",
       "date": "2026-12-31"
     }
   ],
   "published": [
+    {
+      "slug": "skolko-stoit-natyazhnoy-potolok",
+      "title": "Сколько стоит натяжной потолок и из чего складывается цена",
+      "url": "https://potolki-arlen.ru/blog/skolko-stoit-natyazhnoy-potolok/",
+      "date": "2026-12-24"
+    },
     {
       "slug": "paryashchiy-potolok-s-podsvetkoy",
       "title": "Парящий потолок с подсветкой: как устроен и сколько стоит",
