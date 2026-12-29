@@ -175,6 +175,10 @@ p { margin: 0; }
 #contact { scroll-margin-top: 72px; }
 .form { margin-top: 28px; display: grid; gap: 14px; }
 .form__hint { font-size: 13px; color: var(--muted); }
+.form__hint:empty { display: none; }
+.form__quote { border: 1px solid currentColor; border-radius: 12px; padding: 14px; }
+.form__quote p { margin: 4px 0; color: var(--muted); }
+.form__text-button { padding: .35rem 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; }
 .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: var(--muted); cursor: pointer; }
 .agree input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--light-deep); }
 .agree a { color: var(--ink); text-decoration: underline; }

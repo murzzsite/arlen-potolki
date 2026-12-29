@@ -78,38 +78,64 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/XTDUDL53MV'
         `. Итого ориентировочно ${fmt(total)}.`
       : '';
   };
-  document.getElementById('calcForm')?.addEventListener('input', calc);
-  calc();
+  const calculator = el('calcForm');
+  if (calculator) {
+    calculator.addEventListener('input', calc);
+    calc();
+  }
 
+  const quote = el('calcQuote');
+  const quoteText = el('calcQuoteText');
   el('cSend')?.addEventListener('click', () => {
-    const comment = document.querySelector('#leadForm [name="comment"]');
-    if (comment && lastCalc) comment.value = lastCalc;
+    if (!lastCalc) return;
+    if (!quote || !quoteText) {
+      const comment = el('leadForm')?.elements.comment;
+      if (comment && !comment.value) comment.value = lastCalc;
+      return;
+    }
+    quoteText.textContent = lastCalc;
+    quote.hidden = false;
+  });
+  el('removeCalcQuote')?.addEventListener('click', () => {
+    quote.hidden = true;
+    el('leadForm').elements.comment.focus();
   });
 
   // ===== FORM SUBMIT → CLOUDFLARE WORKER =====
-  const form = document.getElementById('leadForm');
+  const form = el('leadForm');
   form?.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]');
+    if (btn.disabled) return;
     const orig = btn.textContent;
-
-    const payload = {};
-    new FormData(form).forEach((v, k) => { payload[k] = v; });
+    const status = el('leadStatus');
+    const backup = el('leadBackup');
+    const show = message => {
+      if (status) status.textContent = message;
+      else btn.textContent = message || orig;
+    };
+    const {consent, ...payload} = Object.fromEntries(new FormData(form));
     if (payload._gotcha) return;
 
-    if (!payload.name || !payload.phone || payload.phone.replace(/\D/g, '').length < 11) {
-      alert('Укажите имя и телефон полностью');
+    if (!payload.name.trim() || payload.phone.replace(/\D/g, '').length < 11) {
+      show('Укажите имя и телефон полностью.');
+      form.elements[payload.name.trim() ? 'phone' : 'name'].focus();
       return;
     }
 
-    if (!form.querySelector('[name="consent"]')?.checked) {
-      alert('Поставьте галочку согласия на обработку персональных данных');
+    if (!consent) {
+      show('Отметьте согласие на обработку персональных данных.');
+      form.elements.consent.focus();
       return;
     }
 
-    delete payload.consent;
+    if (quote && !quote.hidden) {
+      payload.comment = [quoteText.textContent, payload.comment.trim()].filter(Boolean).join('\n\n');
+    }
+    show('');
+    if (backup) backup.hidden = true;
     btn.disabled = true;
-    btn.textContent = 'Отправляем...';
+    btn.textContent = 'Отправляем…';
     try {
       const resp = await fetch(LEAD_ENDPOINT, {
         method: 'POST',
@@ -117,13 +143,15 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/XTDUDL53MV'
         body: JSON.stringify(payload),
       });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      btn.textContent = 'Заявка отправлена';
       form.reset();
-    } catch (err) {
-      console.error(err);
-      btn.textContent = 'Ошибка, попробуйте ещё раз';
+      if (quote) quote.hidden = true;
+      show('Заявка отправлена. Перезвоним, чтобы согласовать время.');
+    } catch {
+      show('Не удалось отправить заявку. Введённые данные остались в форме. Попробуйте ещё раз или позвоните.');
+      if (backup) backup.hidden = false;
     } finally {
-      setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3000);
+      if (status) btn.textContent = orig;
+      btn.disabled = false;
     }
   });
 

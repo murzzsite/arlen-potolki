@@ -319,9 +319,16 @@
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
         <label class="field"><span>Имя</span><input type="text" name="name" required autocomplete="name"></label>
         <label class="field"><span>Телефон</span><input type="tel" name="phone" required autocomplete="tel" placeholder="+7"></label>
+        <div class="form__quote" id="calcQuote" hidden>
+          <strong>Расчёт приложен</strong>
+          <p id="calcQuoteText"></p>
+          <button type="button" class="form__text-button" id="removeCalcQuote">Убрать расчёт</button>
+        </div>
         <label class="field"><span>Комментарий</span><textarea name="comment" rows="3" placeholder="Площадь, тип потолка, пожелания"></textarea></label>
         <label class="agree"><input type="checkbox" name="consent" id="consent" required><span>Я согласен(на) на обработку персональных данных и принимаю <a href="privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
         <button type="submit" class="btn btn--primary btn--block btn--lg">Отправить заявку</button>
+        <p class="form__hint" id="leadStatus" role="status"></p>
+        <a class="form__hint" id="leadBackup" href="tel:+79252323541" hidden>Позвонить в ArLen</a>
       </form>
     </div>
     <div class="contact__side">
@@ -377,7 +384,7 @@
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
 </a>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261229"></script>
 <script src="cookie.js" defer></script>
 </body>
 </html>
