@@ -139,7 +139,33 @@ function loadChrome() {
 loadChrome();
 const theme = CFG.theme || {};
 
+// Use each published article’s cover unless the author supplied a separate image.
+const LINK_COVERS = {
+  "/blog/": [
+    "share-05e0ad90be9b.png",
+    "Как выбрать натяжной потолок"
+  ],
+  "/blog/skolko-stoit-natyazhnoy-potolok/": [
+    "share-22a8cdd8b76b.png",
+    "Сколько стоит натяжной потолок и из чего складывается цена"
+  ],
+  "/blog/chto-podgotovit-k-zameru-natyazhnogo-potolka/": [
+    "share-a7dfe734c391.png",
+    "Что подготовить к замеру натяжного потолка"
+  ],
+  "/blog/kak-sravnit-smety-na-potolok/": [
+    "share-35e5f3bf698a.png",
+    "Как сравнить две сметы на натяжной потолок"
+  ],
+  "/blog/tkanevyy-ili-pvh-potolok/": [
+    "share-de32cf82101f.png",
+    "Что выбрать для потолка, ткань или ПВХ?"
+  ]
+};
 function page({ title, description, canonical, robots, ogImage, ogType = 'website', body, jsonld = [], bodyClass = '' }) {
+  const previewOnly = (robots || "").includes("noindex");
+  const cover = !ogImage && !previewOnly && canonical && canonical.startsWith(SITE + "/blog/")
+    ? (LINK_COVERS[canonical.slice(SITE.length)] || LINK_COVERS["/blog/"]) : null;
   return `<!DOCTYPE html>
 <html lang="${CFG.lang || 'ru'}">
 <head>
@@ -154,7 +180,10 @@ function page({ title, description, canonical, robots, ogImage, ogType = 'websit
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="ru_RU">
-${ogImage ? `<meta property="og:image" content="${ogImage}">` : ''}
+${ogImage ? `<meta property="og:image" content="${ogImage}">` : cover ? `<meta property="og:image" content="${SITE}/images/blog-covers/${cover[0]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(cover[1])}">` : ''}
 <link rel="alternate" type="application/rss+xml" title="${esc(CFG.siteName)} — блог" href="${SITE}/feed.xml">
 ${themeColor}
 ${headLinks}
