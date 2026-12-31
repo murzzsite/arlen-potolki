@@ -1,6 +1,6 @@
 {
   "site": "https://potolki-arlen.ru",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "awaiting": [],
   "scheduled": [
     {
@@ -12,14 +12,15 @@
       "slug": "kak-sravnit-smety-na-potolok",
       "title": "Две сметы на натяжной потолок: что сравнивать по строкам",
       "date": "2027-01-14"
-    },
-    {
-      "slug": "tkanevyy-ili-pvh-potolok",
-      "title": "Тканевый или ПВХ натяжной потолок: как выбрать полотно",
-      "date": "2026-12-31"
     }
   ],
   "published": [
+    {
+      "slug": "tkanevyy-ili-pvh-potolok",
+      "title": "Тканевый или ПВХ натяжной потолок: как выбрать полотно",
+      "url": "https://potolki-arlen.ru/blog/tkanevyy-ili-pvh-potolok/",
+      "date": "2026-12-31"
+    },
     {
       "slug": "skolko-stoit-natyazhnoy-potolok",
       "title": "Сколько стоит натяжной потолок и из чего складывается цена",
