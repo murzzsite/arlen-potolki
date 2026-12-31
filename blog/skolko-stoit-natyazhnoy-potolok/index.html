@@ -23,10 +23,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=1208">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Сколько стоит натяжной потолок и из чего складывается цена","description":"Из чего складывается цена натяжного потолка: полотно, свет, профиль и монтаж. Пример на 18 м², минимальный заказ и порядок замера.","inLanguage":"ru","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://potolki-arlen.ru/blog/skolko-stoit-natyazhnoy-potolok/","author":{"@type":"Organization","name":"ArLen"},"publisher":{"@type":"Organization","name":"ArLen","url":"https://potolki-arlen.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://potolki-arlen.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://potolki-arlen.ru/blog/"},{"@type":"ListItem","position":3,"name":"Сколько стоит натяжной потолок и из чего складывается цена","item":"https://potolki-arlen.ru/blog/skolko-stoit-natyazhnoy-potolok/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько стоит потолок на 18 м²?","acceptedAnswer":{"@type":"Answer","text":"Матовый ПВХ Bauf 205 с шестью светильниками и люстрой выходит около 31 800 ₽. Окончательную цену мастер впишет в договор после замера."}},{"@type":"Question","name":"Есть ли минимальная сумма заказа?","acceptedAnswer":{"@type":"Answer","text":"Да, 16 000 ₽. Если потолок выходит дешевле, можно добавить свет или подсветку, чтобы дойти до минимума с пользой."}},{"@type":"Question","name":"Может ли цена вырасти по ходу монтажа?","acceptedAnswer":{"@type":"Answer","text":"Сумма прописана в договоре. Что посчитали при замере, то и платите, без доплат по ходу работ."}},{"@type":"Question","name":"Сколько стоит монтаж светильника?","acceptedAnswer":{"@type":"Answer","text":"Точечный светильник 800 ₽, от 15 штук 700 ₽. Люстра 900 ₽, от 10 штук 800 ₽. Установка люстры без сборки стоит 2 500 ₽."}}]}</script>
+<style>
+@media (max-width: 520px) {
+  .header .header__inner { gap: 8px; }
+  .header .logo { flex-shrink: 1; min-width: 0; }
+  .header .logo img { max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; }
+  .header .header__actions { flex-shrink: 0; }
+}
+</style>
 </head>
 <body class="b-page">
 <header class="header" id="header">
@@ -132,7 +139,41 @@
     <a href="https://ar-len.ru" rel="noopener">ar-len.ru</a>
   </div>
 </footer>
-<script src="/script.js" defer></script>
+<script data-blog-nav>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const button = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  if (!button || !nav) return;
+  button.setAttribute('aria-controls', nav.id);
+  if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label', 'Меню');
+  const head = document.getElementById('header');
+  const update = () => head?.classList.toggle('scrolled', window.scrollY > 8 || nav.classList.contains('is-open'));
+  window.addEventListener('scroll', update, {passive: true});
+  function show(open) {
+    nav.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.classList.toggle('is-open', open);
+    update();
+  }
+  const opened = () => button.getAttribute('aria-expanded') === 'true';
+  button.addEventListener('click', () => show(!opened()));
+  document.addEventListener('click', e => {
+    if (!opened() || button.contains(e.target)) return;
+    if (!nav.contains(e.target) || e.target.closest('a')) show(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opened()) {
+      show(false);
+      button.focus();
+    }
+  });
+  window.addEventListener('pageshow', () => show(false));
+  window.addEventListener('resize', () => { if (opened() && !button.offsetWidth) show(false); });
+  show(false);
+})();
+</script>
 
 
 </body>

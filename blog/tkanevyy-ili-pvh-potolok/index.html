@@ -23,10 +23,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=1208">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Тканевый или ПВХ натяжной потолок: как выбрать полотно","description":"Сравниваем тканевые и ПВХ натяжные потолки: швы, влага, холод, цена за метр и какое полотно подойдёт для кухни, спальни или дачи.","inLanguage":"ru","datePublished":"2026-12-31","dateModified":"2026-12-31","mainEntityOfPage":"https://potolki-arlen.ru/blog/tkanevyy-ili-pvh-potolok/","author":{"@type":"Organization","name":"ArLen"},"publisher":{"@type":"Organization","name":"ArLen","url":"https://potolki-arlen.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://potolki-arlen.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://potolki-arlen.ru/blog/"},{"@type":"ListItem","position":3,"name":"Тканевый или ПВХ натяжной потолок: как выбрать полотно","item":"https://potolki-arlen.ru/blog/tkanevyy-ili-pvh-potolok/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чем ткань отличается от ПВХ?","acceptedAnswer":{"@type":"Answer","text":"Ткань делается без швов, пропускает воздух и переносит низкие температуры, поэтому подходит для дач и больших комнат. ПВХ дешевле и лучше держит влагу."}},{"@type":"Question","name":"Сколько стоит тканевый потолок?","acceptedAnswer":{"@type":"Answer","text":"От 2 000 ₽ за м². Ткань Descor стоит 2 100 ₽ до 20 м² и 2 000 ₽ от 20 м², ткань Clipso 3 500 ₽ за м²."}},{"@type":"Question","name":"Какой потолок выбрать для ванной?","acceptedAnswer":{"@type":"Answer","text":"Обычно берут влагостойкое полотно. ПВХ лучше держит влагу, есть и влагостойкая ткань Junkers & Müllers. Мастер поможет выбрать на замере."}},{"@type":"Question","name":"Можно ли напечатать рисунок на потолке?","acceptedAnswer":{"@type":"Answer","text":"Да, это фотопечать: на матовом и глянцевом полотне, а также на ткани. Матовое от 2 500 ₽ за м², глянцевое от 2 600 ₽, плюс 1 000 ₽ за печать при ширине от 3,2 м."}}]}</script>
+<style>
+@media (max-width: 520px) {
+  .header .header__inner { gap: 8px; }
+  .header .logo { flex-shrink: 1; min-width: 0; }
+  .header .logo img { max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; }
+  .header .header__actions { flex-shrink: 0; }
+}
+</style>
 </head>
 <body class="b-page">
 <header class="header" id="header">
@@ -136,7 +143,41 @@
     <a href="https://ar-len.ru" rel="noopener">ar-len.ru</a>
   </div>
 </footer>
-<script src="/script.js" defer></script>
+<script data-blog-nav>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const button = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  if (!button || !nav) return;
+  button.setAttribute('aria-controls', nav.id);
+  if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label', 'Меню');
+  const head = document.getElementById('header');
+  const update = () => head?.classList.toggle('scrolled', window.scrollY > 8 || nav.classList.contains('is-open'));
+  window.addEventListener('scroll', update, {passive: true});
+  function show(open) {
+    nav.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.classList.toggle('is-open', open);
+    update();
+  }
+  const opened = () => button.getAttribute('aria-expanded') === 'true';
+  button.addEventListener('click', () => show(!opened()));
+  document.addEventListener('click', e => {
+    if (!opened() || button.contains(e.target)) return;
+    if (!nav.contains(e.target) || e.target.closest('a')) show(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opened()) {
+      show(false);
+      button.focus();
+    }
+  });
+  window.addEventListener('pageshow', () => show(false));
+  window.addEventListener('resize', () => { if (opened() && !button.offsetWidth) show(false); });
+  show(false);
+})();
+</script>
 
 
 </body>

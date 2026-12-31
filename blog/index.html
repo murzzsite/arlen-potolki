@@ -23,8 +23,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=1208">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Блог — ArLen","url":"https://potolki-arlen.ru/blog/","blogPost":[{"@type":"BlogPosting","headline":"Тканевый или ПВХ натяжной потолок: как выбрать полотно","url":"https://potolki-arlen.ru/blog/tkanevyy-ili-pvh-potolok/","datePublished":"2026-12-31"},{"@type":"BlogPosting","headline":"Сколько стоит натяжной потолок и из чего складывается цена","url":"https://potolki-arlen.ru/blog/skolko-stoit-natyazhnoy-potolok/","datePublished":"2026-12-24"},{"@type":"BlogPosting","headline":"Парящий потолок с подсветкой: как устроен и сколько стоит","url":"https://potolki-arlen.ru/blog/paryashchiy-potolok-s-podsvetkoy/","datePublished":"2026-12-17"}]}</script>
+<style>
+@media (max-width: 520px) {
+  .header .header__inner { gap: 8px; }
+  .header .logo { flex-shrink: 1; min-width: 0; }
+  .header .logo img { max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; }
+  .header .header__actions { flex-shrink: 0; }
+}
+</style>
 </head>
 <body class="b-page">
 <header class="header" id="header">
@@ -85,7 +92,41 @@
     <a href="https://ar-len.ru" rel="noopener">ar-len.ru</a>
   </div>
 </footer>
-<script src="/script.js" defer></script>
+<script data-blog-nav>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const button = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  if (!button || !nav) return;
+  button.setAttribute('aria-controls', nav.id);
+  if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label', 'Меню');
+  const head = document.getElementById('header');
+  const update = () => head?.classList.toggle('scrolled', window.scrollY > 8 || nav.classList.contains('is-open'));
+  window.addEventListener('scroll', update, {passive: true});
+  function show(open) {
+    nav.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.classList.toggle('is-open', open);
+    update();
+  }
+  const opened = () => button.getAttribute('aria-expanded') === 'true';
+  button.addEventListener('click', () => show(!opened()));
+  document.addEventListener('click', e => {
+    if (!opened() || button.contains(e.target)) return;
+    if (!nav.contains(e.target) || e.target.closest('a')) show(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opened()) {
+      show(false);
+      button.focus();
+    }
+  });
+  window.addEventListener('pageshow', () => show(false));
+  window.addEventListener('resize', () => { if (opened() && !button.offsetWidth) show(false); });
+  show(false);
+})();
+</script>
 
 
 </body>
