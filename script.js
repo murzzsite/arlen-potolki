@@ -125,8 +125,25 @@ function withChecklistSource(lead) {
 
   // ===== FORM SUBMIT → CLOUDFLARE WORKER =====
   const form = el('leadForm');
+  let sendingLead = false;
+  async function submitLead(options) {
+    const request = new AbortController();
+    const deadline = setTimeout(() => request.abort(), 15000);
+    sendingLead = true;
+    try {
+      const response = await fetch(LEAD_ENDPOINT, { ...options, signal: request.signal });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const receipt = await response.json();
+      if (!receipt || receipt.ok !== true) throw new Error('No delivery confirmation');
+    } finally {
+      clearTimeout(deadline);
+      sendingLead = false;
+    }
+  }
+
   form?.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sendingLead) return;
     const btn = form.querySelector('button[type="submit"]');
     if (btn.disabled) return;
     const orig = btn.textContent;
@@ -159,17 +176,16 @@ function withChecklistSource(lead) {
     btn.disabled = true;
     btn.textContent = 'Отправляем…';
     try {
-      const resp = await fetch(LEAD_ENDPOINT, {
+      await submitLead({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(withChecklistSource(payload)),
       });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
       form.reset();
       if (quote) quote.hidden = true;
       show('Заявка отправлена. Перезвоним, чтобы согласовать время.');
     } catch {
-      show('Не удалось отправить заявку. Введённые данные остались в форме. Попробуйте ещё раз или позвоните.');
+      show('Не удалось подтвердить отправку. Данные остались в форме. Попробуйте ещё раз или позвоните.');
       if (backup) backup.hidden = false;
     } finally {
       if (status) btn.textContent = orig;
