@@ -182,7 +182,16 @@ function page({ title, description, canonical, robots, ogImage, ogType = 'websit
 ${ogImage ? `<meta property="og:image" content="${ogImage}">` : cover ? `<meta property="og:image" content="${SITE}/images/blog-covers/${cover[0]}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(cover[1])}">` : ''}
+<meta property="og:image:alt" content="${esc(cover[1])}">` : ''}${ogImage === SITE + "/img/arlen-led-on.jpg" ? `
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="540">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Потолок с включённой подсветкой вдоль синей стены">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(ogImage)}">
+<meta name="twitter:image:alt" content="Потолок с включённой подсветкой вдоль синей стены">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">` : ""}
 <link rel="alternate" type="application/rss+xml" title="${esc(CFG.siteName)} — блог" href="${SITE}/feed.xml">
 ${themeColor}
 ${headLinks}
